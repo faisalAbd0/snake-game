@@ -2,1384 +2,511 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NEON SNAKE // Cyberpunk Arcade</title>
-    <!-- Google Fonts for Cyberpunk / Arcade Typography -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCADE HUB // HTML5 Game Portfolio</title>
+    <!-- Tailwind CSS for Utility Layout & Responsive Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron (Display), Rajdhani (UI), Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
     <style>
         /* ==========================================================================
-           CSS VARIABLES & THEME DESIGN TOKENS
+           CUSTOM DESIGN TOKENS & RETRO-MODERN CYBERPUNK EFFECTS
            ========================================================================== */
         :root {
-            --bg-dark: #090a0f;
-            --bg-panel: rgba(16, 20, 31, 0.85);
+            --bg-void: #07090e;
+            --card-surface: rgba(15, 20, 32, 0.72);
             --neon-cyan: #00f3ff;
-            --neon-blue: #0066ff;
             --neon-pink: #ff007f;
-            --neon-gold: #ffd700;
-            --neon-green: #00ff88;
-            --grid-line: rgba(0, 243, 255, 0.06);
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border-glow: rgba(0, 243, 255, 0.35);
-        }
-
-        /* ==========================================================================
-           RESET & BASE LAYOUT
-           ========================================================================== */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
+            --neon-gold: #fbbf24;
+            --neon-green: #22c55e;
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.08) 0%, transparent 60%),
-                radial-gradient(circle at 50% 100%, rgba(255, 0, 127, 0.06) 0%, transparent 60%);
-            color: var(--text-main);
-            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-void);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 12px;
-            overflow-x: hidden;
         }
 
-        /* ==========================================================================
-           MAIN GAME CONTAINER & HUD
-           ========================================================================== */
-        .game-wrapper {
-            width: 100%;
-            max-width: 560px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        /* Top Creator / Game Header Banner */
-        .top-brand-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-panel);
-            border: 1px solid var(--border-glow);
-            border-radius: 14px;
-            padding: 10px 18px;
-            box-shadow: 0 0 22px rgba(0, 243, 255, 0.14), inset 0 0 14px rgba(0, 243, 255, 0.06);
-            backdrop-filter: blur(8px);
-        }
-
-        .brand-game-name {
+        .font-display {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            background: linear-gradient(90deg, var(--neon-cyan), #ffffff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 12px rgba(0, 243, 255, 0.35);
         }
 
-        .creator-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-            color: var(--neon-pink);
-            background: rgba(255, 0, 127, 0.12);
-            border: 1px solid rgba(255, 0, 127, 0.45);
-            padding: 5px 12px;
-            border-radius: 999px;
-            text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
-            box-shadow: 0 0 14px rgba(255, 0, 127, 0.25);
+        .font-tech {
+            font-family: 'Rajdhani', sans-serif;
         }
 
-        .creator-badge span {
-            color: var(--text-muted);
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-
-        /* Top Header / HUD Bar */
-        .hud-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-panel);
-            border: 1px solid var(--border-glow);
-            border-radius: 14px;
-            padding: 10px 16px;
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1), inset 0 0 12px rgba(0, 243, 255, 0.05);
-            backdrop-filter: blur(8px);
-        }
-
-        .stat-group {
-            display: flex;
-            gap: 18px;
-            align-items: center;
-        }
-
-        .stat-box {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .stat-label {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        .stat-value {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
-        }
-
-        .stat-value.high-score {
-            color: var(--neon-pink);
-            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
-        }
-
-        .stat-value.speed-lvl {
-            color: var(--neon-gold);
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-        }
-
-        /* HUD Action Buttons (Audio & Pause) */
-        .hud-controls {
-            display: flex;
-            gap: 8px;
-        }
-
-        .icon-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(0, 243, 255, 0.25);
-            color: var(--neon-cyan);
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .icon-btn:hover {
-            background: rgba(0, 243, 255, 0.15);
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
-            transform: translateY(-1px);
-        }
-
-        .icon-btn:active {
-            transform: scale(0.95);
-        }
-
-        .icon-btn.muted {
-            color: var(--text-muted);
-            border-color: rgba(148, 163, 184, 0.25);
-        }
-
-        /* ==========================================================================
-           CANVAS ARENA & OVERLAYS
-           ========================================================================== */
-        .arena-container {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            background: #06070a;
-            border-radius: 16px;
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 
-                0 0 25px rgba(0, 243, 255, 0.2),
-                inset 0 0 30px rgba(0, 0, 0, 0.8);
-            overflow: hidden;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        /* Visual indicator when Portal Wrap mode is active */
-        .arena-container.portal-mode {
-            border-style: dashed;
-            border-color: var(--neon-pink);
-            box-shadow: 
-                0 0 25px rgba(255, 0, 127, 0.2),
-                inset 0 0 30px rgba(0, 0, 0, 0.8);
-        }
-
-        canvas {
-            display: block;
+        /* Ambient Background Canvas */
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
             width: 100%;
             height: 100%;
-        }
-
-        /* State Overlays (Start, Pause, Game Over) */
-        .overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(9, 10, 15, 0.86);
-            backdrop-filter: blur(6px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            text-align: center;
-            z-index: 10;
-            transition: opacity 0.25s ease, visibility 0.25s ease;
-        }
-
-        .overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
+            z-index: 0;
             pointer-events: none;
         }
 
-        .game-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 6vw, 3rem);
-            font-weight: 900;
-            letter-spacing: 3px;
-            background: linear-gradient(90deg, var(--neon-cyan), #ffffff, var(--neon-pink));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.5));
-            margin-bottom: 6px;
+        /* Radial Spotlight Glows */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(0, 243, 255, 0.11) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(255, 0, 127, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.07) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
         }
 
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 1rem;
-            letter-spacing: 1px;
-            margin-bottom: 24px;
+        /* Glassmorphic Showcase Cards */
+        .arcade-card {
+            background: var(--card-surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
         }
 
-        /* Mode Selector Toggle */
-        .mode-selector {
-            display: flex;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            padding: 4px;
-            margin-bottom: 24px;
-            gap: 4px;
+        /* Cyan Theme Card Hover (Neon Snake) */
+        .arcade-card.theme-cyan:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 243, 255, 0.55);
+            box-shadow:
+                0 20px 45px -12px rgba(0, 0, 0, 0.75),
+                0 0 30px rgba(0, 243, 255, 0.22);
         }
 
-        .mode-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem;
-            padding: 8px 16px;
-            border-radius: 9px;
-            cursor: pointer;
-            transition: all 0.2s ease;
+        /* Gold/Green Theme Card Hover (Flappy Bird) */
+        .arcade-card.theme-gold:hover {
+            transform: translateY(-8px);
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow:
+                0 20px 45px -12px rgba(0, 0, 0, 0.75),
+                0 0 30px rgba(251, 191, 36, 0.22);
         }
 
-        .mode-btn.active {
-            background: rgba(0, 243, 255, 0.18);
-            color: var(--neon-cyan);
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+        /* Artwork Zoom & Glow on Card Hover */
+        .card-artwork svg {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .arcade-card:hover .card-artwork svg {
+            transform: scale(1.04);
         }
 
-        .mode-btn.active[data-mode="portal"] {
-            background: rgba(255, 0, 127, 0.18);
-            color: var(--neon-pink);
-            box-shadow: 0 0 12px rgba(255, 0, 127, 0.3);
+        /* Launch Buttons */
+        .btn-cyan {
+            background: linear-gradient(135deg, #00f3ff 0%, #0284c7 100%);
+            color: #05080f;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-cyan:hover {
+            box-shadow: 0 0 28px rgba(0, 243, 255, 0.65);
+            filter: brightness(1.08);
         }
 
-        /* Neon Primary Action Button */
-        .neon-btn {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+        .btn-gold {
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
             color: #090a0f;
-            background: linear-gradient(135deg, var(--neon-cyan), #38bdf8);
-            border: none;
-            border-radius: 12px;
-            padding: 14px 34px;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
-            transition: all 0.2s ease;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+            filter: brightness(1.08);
         }
 
-        .neon-btn:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 0 28px rgba(0, 243, 255, 0.8);
+        /* Subtle Floating Animation for SVG Elements */
+        @keyframes pulseOrb {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.12); }
+        }
+        .animate-orb {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: pulseOrb 2s ease-in-out infinite;
         }
 
-        .neon-btn:active {
-            transform: translateY(1px) scale(0.98);
+        @keyframes bobBird {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
         }
-
-        /* Game Over Stats & High Score Badge */
-        .badge-new-record {
-            background: linear-gradient(90deg, var(--neon-gold), #ff9900);
-            color: #090a0f;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 900;
-            padding: 4px 12px;
-            border-radius: 20px;
-            letter-spacing: 1.5px;
-            margin-bottom: 12px;
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
-            animation: pulseBadge 1.2s infinite alternate;
-        }
-
-        @keyframes pulseBadge {
-            from { transform: scale(1); }
-            to { transform: scale(1.07); }
-        }
-
-        .final-score-display {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #ffffff;
-            margin: 8px 0 20px;
-            text-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
-        }
-
-        .controls-hint {
-            margin-top: 20px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .key-cap {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 5px;
-            padding: 2px 7px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
-            color: var(--text-main);
-        }
-
-        /* ==========================================================================
-           TOUCH / MOUSE D-PAD CONTROLS (MOBILE & TABLET FRIENDLY)
-           ========================================================================== */
-        .dpad-container {
-            display: grid;
-            grid-template-columns: repeat(3, 62px);
-            grid-template-rows: repeat(2, 56px);
-            gap: 8px;
-            justify-content: center;
-            margin-top: 4px;
-        }
-
-        .dpad-btn {
-            background: var(--bg-panel);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 14px;
-            color: var(--neon-cyan);
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-            transition: all 0.1s ease;
-            touch-action: manipulation;
-        }
-
-        .dpad-btn:active, .dpad-btn.pressed {
-            background: rgba(0, 243, 255, 0.25);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
-            transform: scale(0.93);
-        }
-
-        .dpad-up { grid-column: 2; grid-row: 1; }
-        .dpad-left { grid-column: 1; grid-row: 2; }
-        .dpad-down { grid-column: 2; grid-row: 2; }
-        .dpad-right { grid-column: 3; grid-row: 2; }
-
-        /* Hide D-pad on large desktop screens unless screen height is tall, or keep subtle */
-        @media (min-width: 768px) and (pointer: fine) {
-            .dpad-container {
-                opacity: 0.75;
-            }
-            .dpad-container:hover {
-                opacity: 1;
-            }
+        .animate-bird {
+            animation: bobBird 2.4s ease-in-out infinite;
         }
     </style>
 </head>
-<body>
+<body class="relative selection:bg-cyan-400 selection:text-slate-950">
 
-    <div class="game-wrapper">
-        <!-- TOP BRANDING HEADER WITH CREATOR NAME -->
-        <div class="top-brand-header">
-            <span class="brand-game-name">NEON SNAKE</span>
-            <div class="creator-badge"><span>BY</span> MUTAZ ABDO</div>
-        </div>
+    <!-- Animated Grid & Starfield Canvas -->
+    <canvas id="bgCanvas"></canvas>
+    <div class="ambient-glow"></div>
 
-        <!-- TOP HUD BAR -->
-        <header class="hud-bar">
-            <div class="stat-group">
-                <div class="stat-box">
-                    <span class="stat-label">Score</span>
-                    <span id="scoreDisplay" class="stat-value">0</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-label">Best</span>
-                    <span id="highScoreDisplay" class="stat-value high-score">0</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-label">Speed</span>
-                    <span id="speedDisplay" class="stat-value speed-lvl">1.0x</span>
-                </div>
+    <!-- Main Page Wrapper -->
+    <div class="relative z-10 flex-1 flex flex-col max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <!-- ======================================================================
+             HEADER SECTION
+             ====================================================================== -->
+        <header class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <!-- Arcade Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/80 border border-cyan-400/30 text-cyan-300 font-tech text-sm font-bold tracking-widest uppercase mb-5 shadow-[0_0_20px_rgba(0,243,255,0.15)]">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span>HTML5 Interactive Arcade</span>
             </div>
 
-            <div class="hud-controls">
-                <button id="muteBtn" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">
-                    <!-- Speaker On SVG -->
-                    <svg id="soundOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                    </svg>
-                    <!-- Speaker Off SVG (Hidden by default) -->
-                    <svg id="soundOffIcon" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <line x1="23" y1="9" x2="17" y2="15"></line>
-                        <line x1="17" y1="9" x2="23" y2="15"></line>
-                    </svg>
-                </button>
-                <button id="pauseBtn" class="icon-btn" title="Pause / Resume (Space or P)" aria-label="Pause Game">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="6" y="4" width="4" height="16"></rect>
-                        <rect x="14" y="4" width="4" height="16"></rect>
-                    </svg>
-                </button>
-            </div>
+            <!-- Main Portfolio Title -->
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-pink-400 drop-shadow-[0_0_24px_rgba(0,243,255,0.28)] mb-4">
+                ARCADE HUB
+            </h1>
+
+            <!-- Concise Subtitle -->
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                A curated collection of browser-native arcade games built with zero dependencies, 60FPS HTML5 Canvas rendering, and synthesized Web Audio sound effects.
+            </p>
         </header>
 
-        <!-- MAIN GAME CANVAS ARENA -->
-        <main id="arenaContainer" class="arena-container">
-            <canvas id="gameCanvas"></canvas>
+        <!-- ======================================================================
+             GAME SHOWCASE GRID (2 CARDS SIDE-BY-SIDE ON DESKTOP, STACKED ON MOBILE)
+             ====================================================================== -->
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 mb-14">
 
-            <!-- START SCREEN OVERLAY -->
-            <div id="startOverlay" class="overlay">
-                <h1 class="game-title">NEON SNAKE</h1>
-                <p class="subtitle" style="margin-bottom: 8px;">CYBERNETIC GRID PROTOCOL</p>
-                <div class="creator-badge" style="margin-bottom: 22px;"><span>CREATED BY</span> MUTAZ ABDO</div>
+            <!-- 1. NEON SNAKE SHOWCASE CARD -->
+            <article class="arcade-card theme-cyan rounded-2xl overflow-hidden flex flex-col justify-between group">
+                <div>
+                    <!-- Custom Vector Thumbnail Illustration -->
+                    <div class="card-artwork relative h-52 sm:h-56 w-full bg-[#06080f] border-b border-cyan-500/20 overflow-hidden">
+                        <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neon Snake Preview Illustration">
+                            <defs>
+                                <pattern id="cyberGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(0, 243, 255, 0.12)" stroke-width="1"/>
+                                </pattern>
+                                <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feGaussianBlur stdDeviation="5" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                                <filter id="pinkGlow" x="-40%" y="-40%" width="180%" height="180%">
+                                    <feGaussianBlur stdDeviation="6" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
 
-                <!-- Game Mode Toggle -->
-                <div class="mode-selector" role="group" aria-label="Game Mode">
-                    <button class="mode-btn active" data-mode="walls">SOLID WALLS</button>
-                    <button class="mode-btn" data-mode="portal">PORTAL WRAP</button>
+                            <!-- Grid Background -->
+                            <rect width="400" height="220" fill="#06080f"/>
+                            <rect width="400" height="220" fill="url(#cyberGrid)"/>
+
+                            <!-- Glowing Snake Path -->
+                            <g filter="url(#cyanGlow)">
+                                <!-- Tail to Body Segments -->
+                                <rect x="65" y="140" width="20" height="20" rx="5" fill="#0066ff" opacity="0.65"/>
+                                <rect x="90" y="140" width="20" height="20" rx="5" fill="#0088ff" opacity="0.8"/>
+                                <rect x="115" y="140" width="20" height="20" rx="5" fill="#00aaff"/>
+                                <rect x="140" y="140" width="20" height="20" rx="5" fill="#00ccff"/>
+                                <rect x="140" y="115" width="20" height="20" rx="5" fill="#00ddff"/>
+                                <rect x="140" y="90" width="20" height="20" rx="5" fill="#00eeff"/>
+                                <rect x="165" y="90" width="20" height="20" rx="5" fill="#00f3ff"/>
+                                <rect x="190" y="90" width="20" height="20" rx="5" fill="#38f8ff"/>
+                                <rect x="215" y="90" width="20" height="20" rx="5" fill="#7afcff"/>
+                                <!-- Snake Head -->
+                                <rect x="240" y="88" width="24" height="24" rx="7" fill="#e0ffff"/>
+                            </g>
+
+                            <!-- Snake Eyes -->
+                            <circle cx="257" cy="95" r="2.3" fill="#06080f"/>
+                            <circle cx="257" cy="105" r="2.3" fill="#06080f"/>
+
+                            <!-- Pulsing Magenta Target Orb -->
+                            <g class="animate-orb" filter="url(#pinkGlow)">
+                                <circle cx="315" cy="100" r="11" fill="#ff007f"/>
+                                <circle cx="315" cy="100" r="4.5" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Golden Bonus Orb -->
+                            <circle cx="95" cy="65" r="7" fill="#fbbf24" opacity="0.9"/>
+                            <circle cx="95" cy="65" r="13" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="18 8"/>
+                        </svg>
+
+                        <!-- Top-Right Live Badge -->
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 border border-cyan-400/40 text-cyan-300 font-tech text-xs font-bold tracking-wider uppercase backdrop-blur-md">
+                            LIVE
+                        </span>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <!-- Genre Tags -->
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-tech text-xs font-bold uppercase tracking-wider">Arcade</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-pink-500/15 border border-pink-400/30 text-pink-300 font-tech text-xs font-bold uppercase tracking-wider">Grid Logic</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-tech text-xs font-bold uppercase tracking-wider">HTML5 Canvas</span>
+                        </div>
+
+                        <!-- Game Title -->
+                        <h2 class="font-display text-2xl font-bold text-white tracking-wide mb-2 group-hover:text-cyan-300 transition-colors">
+                            NEON SNAKE
+                        </h2>
+
+                        <!-- Description -->
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            A cybernetic reimagining of the arcade classic featuring smooth frame interpolation, Solid Walls &amp; Portal Wrap modes, timed golden bonus orbs, and persistent high-score tracking.
+                        </p>
+
+                        <!-- Controls Summary -->
+                        <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-900/75 border border-slate-800 rounded-xl px-3.5 py-2.5 mb-5">
+                            <span class="font-tech uppercase tracking-wider font-bold text-slate-400">Controls</span>
+                            <span class="font-medium text-cyan-200">WASD / Arrows / Touch</span>
+                        </div>
+                    </div>
                 </div>
 
-                <button id="startBtn" class="neon-btn">INITIALIZE</button>
-
-                <div class="controls-hint">
-                    <span><span class="key-cap">WASD</span> / <span class="key-cap">ARROWS</span> Move</span>
-                    <span><span class="key-cap">SPACE</span> Pause</span>
+                <!-- Card Footer CTA -->
+                <div class="px-6 pb-6 pt-0">
+                    <a href="https://faisalabd0.github.io/snake-game/index.html"
+                       class="btn-cyan w-full inline-flex items-center justify-center gap-2.5 font-display text-sm font-bold tracking-wider uppercase py-3.5 px-5 rounded-xl">
+                        <span>Play Neon Snake</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </a>
                 </div>
-            </div>
+            </article>
 
-            <!-- PAUSE SCREEN OVERLAY -->
-            <div id="pauseOverlay" class="overlay hidden">
-                <h2 class="game-title" style="font-size: 2.2rem;">SYSTEM PAUSED</h2>
-                <p class="subtitle">Simulation suspended</p>
-                <button id="resumeBtn" class="neon-btn">RESUME</button>
-            </div>
+            <!-- 2. FLAPPY BIRD SHOWCASE CARD -->
+            <article class="arcade-card theme-gold rounded-2xl overflow-hidden flex flex-col justify-between group">
+                <div>
+                    <!-- Custom Vector Thumbnail Illustration -->
+                    <div class="card-artwork relative h-52 sm:h-56 w-full bg-sky-500 border-b border-amber-400/20 overflow-hidden">
+                        <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flappy Bird Preview Illustration">
+                            <defs>
+                                <linearGradient id="skySunset" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0ea5e9"/>
+                                    <stop offset="55%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#bae6fd"/>
+                                </linearGradient>
+                                <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#4ade80"/>
+                                    <stop offset="30%" stop-color="#86efac"/>
+                                    <stop offset="70%" stop-color="#22c55e"/>
+                                    <stop offset="100%" stop-color="#15803d"/>
+                                </linearGradient>
+                            </defs>
 
-            <!-- GAME OVER OVERLAY -->
-            <div id="gameOverOverlay" class="overlay hidden">
-                <div id="newRecordBadge" class="badge-new-record" style="display: none;">★ NEW HIGH SCORE ★</div>
-                <h2 class="game-title" style="font-size: 2.2rem;">SYSTEM CRASH</h2>
-                <p class="subtitle" style="margin-bottom: 4px;">FINAL SCORE</p>
-                <div id="finalScoreDisplay" class="final-score-display">0</div>
+                            <!-- Sky Backdrop -->
+                            <rect width="400" height="220" fill="url(#skySunset)"/>
 
-                <!-- Mode Selector on Game Over for Quick Switch -->
-                <div class="mode-selector" role="group" aria-label="Game Mode">
-                    <button class="mode-btn active" data-mode="walls">SOLID WALLS</button>
-                    <button class="mode-btn" data-mode="portal">PORTAL WRAP</button>
+                            <!-- Fluffy Clouds -->
+                            <g fill="rgba(255,255,255,0.85)">
+                                <circle cx="70" cy="52" r="16"/>
+                                <circle cx="88" cy="48" r="20"/>
+                                <circle cx="106" cy="54" r="15"/>
+
+                                <circle cx="310" cy="44" r="14"/>
+                                <circle cx="326" cy="40" r="18"/>
+                                <circle cx="342" cy="46" r="13"/>
+                            </g>
+
+                            <!-- Distant City Skyline -->
+                            <g fill="#7dd3fc">
+                                <rect x="20" y="135" width="32" height="60"/>
+                                <rect x="58" y="120" width="28" height="75"/>
+                                <rect x="195" y="130" width="36" height="65"/>
+                                <rect x="335" y="125" width="34" height="70"/>
+                            </g>
+
+                            <!-- Pipe Pair #1 (Left-Center) -->
+                            <g stroke="#1e293b" stroke-width="2.5">
+                                <!-- Top Pipe -->
+                                <rect x="125" y="0" width="46" height="58" fill="url(#pipeGrad)"/>
+                                <rect x="121" y="44" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
+                                <!-- Bottom Pipe -->
+                                <rect x="125" y="142" width="46" height="55" fill="url(#pipeGrad)"/>
+                                <rect x="121" y="142" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
+                            </g>
+
+                            <!-- Pipe Pair #2 (Right) -->
+                            <g stroke="#1e293b" stroke-width="2.5">
+                                <!-- Top Pipe -->
+                                <rect x="268" y="0" width="46" height="82" fill="url(#pipeGrad)"/>
+                                <rect x="264" y="68" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
+                                <!-- Bottom Pipe -->
+                                <rect x="268" y="164" width="46" height="35" fill="url(#pipeGrad)"/>
+                                <rect x="264" y="164" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
+                            </g>
+
+                            <!-- Ground & Grass Strip -->
+                            <rect x="0" y="192" width="400" height="28" fill="#ded895"/>
+                            <rect x="0" y="192" width="400" height="10" fill="#73bf2e" stroke="#1e293b" stroke-width="2"/>
+
+                            <!-- Stylized Flappy Bird Character -->
+                            <g class="animate-bird" transform="translate(205, 102) rotate(-14)">
+                                <!-- Body -->
+                                <ellipse cx="0" cy="0" rx="18" ry="14" fill="#facc15" stroke="#3b2632" stroke-width="2.5"/>
+                                <!-- Eye -->
+                                <circle cx="8" cy="-4" r="5.5" fill="#ffffff" stroke="#3b2632" stroke-width="2"/>
+                                <circle cx="10" cy="-4" r="2.3" fill="#1e293b"/>
+                                <!-- Beak -->
+                                <ellipse cx="17" cy="2" rx="7" ry="4" fill="#fb923c" stroke="#3b2632" stroke-width="2"/>
+                                <!-- Wing -->
+                                <ellipse cx="-4" cy="2" rx="8" ry="5" fill="#fef9c3" stroke="#3b2632" stroke-width="2"/>
+                            </g>
+                        </svg>
+
+                        <!-- Top-Right Badge -->
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 border border-amber-400/40 text-amber-300 font-tech text-xs font-bold tracking-wider uppercase backdrop-blur-md">
+                            NEW
+                        </span>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <!-- Genre Tags -->
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 font-tech text-xs font-bold uppercase tracking-wider">Endless Flyer</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-tech text-xs font-bold uppercase tracking-wider">Physics</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-tech text-xs font-bold uppercase tracking-wider">HTML5 Canvas</span>
+                        </div>
+
+                        <!-- Game Title -->
+                        <h2 class="font-display text-2xl font-bold text-white tracking-wide mb-2 group-hover:text-amber-300 transition-colors">
+                            FLAPPY BIRD
+                        </h2>
+
+                        <!-- Description -->
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Navigate through endless procedural pipes with responsive delta-time gravity physics, multi-layer parallax skies, retro Web Audio chimes, and unlockable Bronze-to-Platinum medals.
+                        </p>
+
+                        <!-- Controls Summary -->
+                        <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-900/75 border border-slate-800 rounded-xl px-3.5 py-2.5 mb-5">
+                            <span class="font-tech uppercase tracking-wider font-bold text-slate-400">Controls</span>
+                            <span class="font-medium text-amber-200">Space / Click / Tap</span>
+                        </div>
+                    </div>
                 </div>
 
-                <button id="restartBtn" class="neon-btn">REBOOT</button>
-            </div>
+                <!-- Card Footer CTA -->
+                <div class="px-6 pb-6 pt-0">
+                    <a href="https://faisalabd0.github.io/flappy-bird/index.html"
+                       class="btn-gold w-full inline-flex items-center justify-center gap-2.5 font-display text-sm font-bold tracking-wider uppercase py-3.5 px-5 rounded-xl">
+                        <span>Play Flappy Bird</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
         </main>
 
-        <!-- ON-SCREEN D-PAD FOR TOUCH / MOUSE -->
-        <nav class="dpad-container" aria-label="Directional Controls">
-            <button class="dpad-btn dpad-up" data-dir="UP" aria-label="Move Up">▲</button>
-            <button class="dpad-btn dpad-left" data-dir="LEFT" aria-label="Move Left">◀</button>
-            <button class="dpad-btn dpad-down" data-dir="DOWN" aria-label="Move Down">▼</button>
-            <button class="dpad-btn dpad-right" data-dir="RIGHT" aria-label="Move Right">▶</button>
-        </nav>
+        <!-- ======================================================================
+             CLEAN GITHUB PAGES STRUCTURE FOOTER
+             ====================================================================== -->
+        <footer class="mt-auto pt-6 border-t border-slate-800/80 text-center">
+            <div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-slate-400 bg-slate-900/60 border border-slate-800/90 rounded-full px-4 py-2">
+                <span class="font-tech font-bold uppercase tracking-wider text-cyan-400">GitHub Pages Hub</span>
+                <span class="text-slate-600">•</span>
+                <code class="text-slate-300">faisalabd0.github.io</code>
+                <span class="text-slate-600">→</span>
+                <code class="text-cyan-300/90">/snake-game/</code>
+                <span class="text-slate-600">&amp;</span>
+                <code class="text-amber-300/90">/flappy-bird/</code>
+            </div>
+        </footer>
+
     </div>
 
+    <!-- Lightweight Ambient Grid & Floating Particle Background Script -->
     <script>
-        /**
-         * ============================================================================
-         * 1. SYNTHESIZED SOUND ENGINE (Web Audio API)
-         * Generates retro cybernetic sound effects without external audio assets.
-         * ============================================================================
-         */
-        class SoundEngine {
-            constructor() {
-                this.ctx = null;
-                this.isMuted = false;
+        (function () {
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
             }
 
-            // Initialize AudioContext safely on first user gesture
-            init() {
-                if (!this.ctx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    this.ctx = new AudioContext();
-                }
-                if (this.ctx.state === 'suspended') {
-                    this.ctx.resume();
-                }
-            }
-
-            toggleMute() {
-                this.isMuted = !this.isMuted;
-                return this.isMuted;
-            }
-
-            // Crisp rising synth blip when eating normal food
-            playEat() {
-                if (this.isMuted) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(440, now);
-                osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-
-                gain.gain.setValueAtTime(0.18, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                osc.start(now);
-                osc.stop(now + 0.12);
-            }
-
-            // Harmonic dual-tone chime when eating golden bonus orb
-            playBonus() {
-                if (this.isMuted) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                const notes = [587.33, 880, 1174.66]; // D5, A5, D6
-
-                notes.forEach((freq, idx) => {
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.05);
-
-                    gain.gain.setValueAtTime(0.15, now + idx * 0.05);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.25);
-
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-
-                    osc.start(now + idx * 0.05);
-                    osc.stop(now + idx * 0.05 + 0.25);
-                });
-            }
-
-            // Subtle low tick on turn
-            playTurn() {
-                if (this.isMuted) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(220, now);
-                osc.frequency.exponentialRampToValueAtTime(140, now + 0.04);
-
-                gain.gain.setValueAtTime(0.04, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                osc.start(now);
-                osc.stop(now + 0.04);
-            }
-
-            // Descending sawtooth crash sound on Game Over
-            playCrash() {
-                if (this.isMuted) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(260, now);
-                osc.frequency.exponentialRampToValueAtTime(45, now + 0.45);
-
-                gain.gain.setValueAtTime(0.22, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                osc.start(now);
-                osc.stop(now + 0.45);
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 2. PARTICLE SYSTEM
-         * Handles visual burst effects when consuming orbs or crashing.
-         * ============================================================================
-         */
-        class Particle {
-            constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
-                const angle = Math.random() * Math.PI * 2;
-                const speed = 40 + Math.random() * 140;
-                this.vx = Math.cos(angle) * speed;
-                this.vy = Math.sin(angle) * speed;
-                this.life = 1.0;
-                this.decay = 1.6 + Math.random() * 1.2;
-                this.size = 2.5 + Math.random() * 3.5;
-            }
-
-            update(dt) {
-                this.x += this.vx * dt;
-                this.y += this.vy * dt;
-                this.vx *= 0.94; // Friction
-                this.vy *= 0.94;
-                this.life -= this.decay * dt;
-            }
-
-            draw(ctx) {
-                if (this.life <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.life);
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 3. MAIN NEON SNAKE GAME ENGINE
-         * Decouples fixed-timestep grid movement from 60fps smooth rendering.
-         * ============================================================================
-         */
-        class NeonSnakeGame {
-            constructor() {
-                // Canvas & Rendering Context
-                this.canvas = document.getElementById('gameCanvas');
-                this.ctx = this.canvas.getContext('2d');
-                this.arenaContainer = document.getElementById('arenaContainer');
-
-                // Grid Configuration (22x22 cells)
-                this.gridSize = 22;
-                this.cellSize = 0;
-
-                // Game States: 'START' | 'PLAYING' | 'PAUSED' | 'GAMEOVER'
-                this.state = 'START';
-                this.mode = 'walls'; // 'walls' or 'portal'
-
-                // Snake & Movement State
-                this.snake = [];
-                this.prevSnake = []; // Used for smooth interpolation between grid ticks
-                this.direction = { x: 1, y: 0 };
-                this.inputQueue = []; // Prevents double-turn self-collision bugs
-
-                // Food & Bonus Items
-                this.food = { x: 15, y: 11 };
-                this.bonusFood = null; // { x, y, timer, maxTimer }
-
-                // Progression & Scoring
-                this.score = 0;
-                this.highScore = this.loadHighScore();
-                this.baseStepInterval = 0.135; // Seconds per grid step at 1.0x speed
-                this.stepInterval = this.baseStepInterval;
-                this.stepAccumulator = 0;
-
-                // Visual Effects
-                this.particles = [];
-                this.pulseTime = 0;
-                this.screenShake = 0;
-
-                // Audio System
-                this.sound = new SoundEngine();
-
-                // DOM UI References
-                this.ui = {
-                    score: document.getElementById('scoreDisplay'),
-                    highScore: document.getElementById('highScoreDisplay'),
-                    speed: document.getElementById('speedDisplay'),
-                    startOverlay: document.getElementById('startOverlay'),
-                    pauseOverlay: document.getElementById('pauseOverlay'),
-                    gameOverOverlay: document.getElementById('gameOverOverlay'),
-                    finalScore: document.getElementById('finalScoreDisplay'),
-                    newRecordBadge: document.getElementById('newRecordBadge'),
-                    muteBtn: document.getElementById('muteBtn'),
-                    soundOnIcon: document.getElementById('soundOnIcon'),
-                    soundOffIcon: document.getElementById('soundOffIcon'),
-                    pauseBtn: document.getElementById('pauseBtn'),
-                    modeBtns: document.querySelectorAll('.mode-btn')
-                };
-
-                // Initialize Canvas Size, Listeners, and Start Render Loop
-                this.resizeCanvas();
-                this.bindEvents();
-                this.updateHUD();
-                this.resetEntities();
-
-                this.lastFrameTime = performance.now();
-                requestAnimationFrame((t) => this.loop(t));
-            }
-
-            /**
-             * Adjusts canvas resolution dynamically to match container size cleanly
-             */
-            resizeCanvas() {
-                const rect = this.arenaContainer.getBoundingClientRect();
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                this.canvas.width = rect.width * dpr;
-                this.canvas.height = rect.height * dpr;
-                this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                this.logicalSize = rect.width;
-                this.cellSize = this.logicalSize / this.gridSize;
-            }
-
-            /**
-             * Safe localStorage wrapper for High Score persistence
-             */
-            loadHighScore() {
-                try {
-                    return parseInt(localStorage.getItem('neon_snake_high_score'), 10) || 0;
-                } catch (e) {
-                    return 0;
-                }
-            }
-
-            saveHighScore(score) {
-                try {
-                    localStorage.setItem('neon_snake_high_score', score.toString());
-                } catch (e) {
-                    // Ignore storage restrictions in private browsing
-                }
-            }
-
-            /**
-             * Resets snake position, score, speed, and spawns initial food
-             */
-            resetEntities() {
-                const startX = Math.floor(this.gridSize / 2) - 2;
-                const startY = Math.floor(this.gridSize / 2);
-
-                this.snake = [
-                    { x: startX, y: startY },
-                    { x: startX - 1, y: startY },
-                    { x: startX - 2, y: startY }
-                ];
-                this.prevSnake = JSON.parse(JSON.stringify(this.snake));
-                this.direction = { x: 1, y: 0 };
-                this.inputQueue = [];
-
-                this.score = 0;
-                this.stepInterval = this.baseStepInterval;
-                this.stepAccumulator = 0;
-                this.bonusFood = null;
-                this.particles = [];
-                this.screenShake = 0;
-
-                this.spawnFood();
-                this.updateHUD();
-            }
-
-            /**
-             * Starts a new game session
-             */
-            startGame() {
-                this.sound.init();
-                this.resetEntities();
-                this.state = 'PLAYING';
-                this.hideAllOverlays();
-            }
-
-            /**
-             * Toggles between PLAYING and PAUSED states
-             */
-            togglePause() {
-                if (this.state === 'PLAYING') {
-                    this.state = 'PAUSED';
-                    this.ui.pauseOverlay.classList.remove('hidden');
-                } else if (this.state === 'PAUSED') {
-                    this.state = 'PLAYING';
-                    this.lastFrameTime = performance.now();
-                    this.ui.pauseOverlay.classList.add('hidden');
-                }
-            }
-
-            /**
-             * Handles Game Over state transition and high-score updates
-             */
-            triggerGameOver() {
-                this.state = 'GAMEOVER';
-                this.sound.playCrash();
-                this.screenShake = 12;
-
-                // Spawn explosion particles along the snake's body
-                this.snake.forEach((seg, index) => {
-                    const px = (seg.x + 0.5) * this.cellSize;
-                    const py = (seg.y + 0.5) * this.cellSize;
-                    const color = index === 0 ? '#ffffff' : '#00f3ff';
-                    this.spawnParticles(px, py, color, index === 0 ? 22 : 6);
-                });
-
-                // Check for new high score
-                let isNewRecord = false;
-                if (this.score > this.highScore) {
-                    this.highScore = this.score;
-                    this.saveHighScore(this.highScore);
-                    isNewRecord = true;
-                }
-
-                this.updateHUD();
-                this.ui.finalScore.textContent = this.score;
-                this.ui.newRecordBadge.style.display = isNewRecord ? 'inline-block' : 'none';
-
-                // Brief delay so player sees the crash particle burst
-                setTimeout(() => {
-                    if (this.state === 'GAMEOVER') {
-                        this.ui.gameOverOverlay.classList.remove('hidden');
-                    }
-                }, 450);
-            }
-
-            hideAllOverlays() {
-                this.ui.startOverlay.classList.add('hidden');
-                this.ui.pauseOverlay.classList.add('hidden');
-                this.ui.gameOverOverlay.classList.add('hidden');
-            }
-
-            /**
-             * Queues a direction change safely, preventing 180-degree self-reversals
-             */
-            queueDirection(newDir) {
-                if (this.state !== 'PLAYING') return;
-
-                // Reference direction is either the last queued move or current moving direction
-                const lastDir = this.inputQueue.length > 0
-                    ? this.inputQueue[this.inputQueue.length - 1]
-                    : this.direction;
-
-                // Ignore duplicate or opposite directions
-                if ((newDir.x === lastDir.x && newDir.y === lastDir.y) ||
-                    (newDir.x === -lastDir.x && newDir.y === -lastDir.y)) {
-                    return;
-                }
-
-                // Limit queue to 2 buffered inputs for responsive feel
-                if (this.inputQueue.length < 2) {
-                    this.inputQueue.push(newDir);
-                    this.sound.playTurn();
-                }
-            }
-
-            /**
-             * Finds a random unoccupied grid coordinate for food
-             */
-            getRandomEmptyCell() {
-                const occupied = new Set(this.snake.map(s => `${s.x},${s.y}`));
-                if (this.food) occupied.add(`${this.food.x},${this.food.y}`);
-                if (this.bonusFood) occupied.add(`${this.bonusFood.x},${this.bonusFood.y}`);
-
-                const emptyCells = [];
-                for (let x = 0; x < this.gridSize; x++) {
-                    for (let y = 0; y < this.gridSize; y++) {
-                        if (!occupied.has(`${x},${y}`)) {
-                            emptyCells.push({ x, y });
-                        }
-                    }
-                }
-
-                if (emptyCells.length === 0) return { x: 0, y: 0 };
-                return emptyCells[Math.floor(Math.random() * emptyCells.length)];
-            }
-
-            spawnFood() {
-                this.food = this.getRandomEmptyCell();
-            }
-
-            spawnBonusFood() {
-                if (this.bonusFood) return;
-                const pos = this.getRandomEmptyCell();
-                this.bonusFood = {
-                    x: pos.x,
-                    y: pos.y,
-                    timer: 7.0, // Available for 7 seconds
-                    maxTimer: 7.0
-                };
-            }
-
-            spawnParticles(x, y, color, count = 14) {
+            function initParticles() {
+                particles = [];
+                const count = Math.min(45, Math.floor((width * height) / 26000));
+                const colors = ['#00f3ff', '#ff007f', '#fbbf24'];
                 for (let i = 0; i < count; i++) {
-                    this.particles.push(new Particle(x, y, color));
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: 1 + Math.random() * 1.8,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        vy: -0.15 - Math.random() * 0.3,
+                        color: colors[i % colors.length],
+                        alpha: 0.25 + Math.random() * 0.45
+                    });
                 }
             }
 
-            /**
-             * Fixed-timestep grid update (advances the snake by 1 tile)
-             */
-            stepSimulation() {
-                // Save previous positions for smooth frame interpolation
-                this.prevSnake = JSON.parse(JSON.stringify(this.snake));
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
 
-                // Pop next direction from input buffer
-                if (this.inputQueue.length > 0) {
-                    this.direction = this.inputQueue.shift();
-                }
-
-                const head = this.snake[0];
-                let nextX = head.x + this.direction.x;
-                let nextY = head.y + this.direction.y;
-
-                // Handle Wall Collisions based on selected mode
-                if (this.mode === 'portal') {
-                    nextX = (nextX + this.gridSize) % this.gridSize;
-                    nextY = (nextY + this.gridSize) % this.gridSize;
-                } else {
-                    if (nextX < 0 || nextX >= this.gridSize || nextY < 0 || nextY >= this.gridSize) {
-                        this.triggerGameOver();
-                        return;
-                    }
-                }
-
-                // Check Self-Collision (ignore tail tip since it will move out of the way unless eating)
-                const willEatFood = (nextX === this.food.x && nextY === this.food.y);
-                const bodyCheckLimit = willEatFood ? this.snake.length : this.snake.length - 1;
-
-                for (let i = 0; i < bodyCheckLimit; i++) {
-                    if (this.snake[i].x === nextX && this.snake[i].y === nextY) {
-                        this.triggerGameOver();
-                        return;
-                    }
-                }
-
-                // Advance Snake Head
-                const newHead = { x: nextX, y: nextY };
-                this.snake.unshift(newHead);
-
-                // Check Normal Food Consumption
-                if (willEatFood) {
-                    this.score += 10;
-                    this.sound.playEat();
-                    this.spawnParticles(
-                        (nextX + 0.5) * this.cellSize,
-                        (nextY + 0.5) * this.cellSize,
-                        '#ff007f',
-                        18
-                    );
-                    this.spawnFood();
-
-                    // Increase speed progressively (caps at 2.5x speed)
-                    const speedMultiplier = Math.min(2.5, 1 + (this.score / 400));
-                    this.stepInterval = this.baseStepInterval / speedMultiplier;
-
-                    // 30% chance to spawn a timed Golden Bonus Orb every 50 points
-                    if (this.score % 50 === 0 && !this.bonusFood) {
-                        this.spawnBonusFood();
-                    }
-
-                    this.updateHUD();
-                } else {
-                    // Remove tail segment if no food was eaten
-                    this.snake.pop();
-                }
-
-                // Check Golden Bonus Orb Consumption
-                if (this.bonusFood && nextX === this.bonusFood.x && nextY === this.bonusFood.y) {
-                    const bonusPoints = 30 + Math.ceil(this.bonusFood.timer * 5);
-                    this.score += bonusPoints;
-                    this.sound.playBonus();
-                    this.spawnParticles(
-                        (nextX + 0.5) * this.cellSize,
-                        (nextY + 0.5) * this.cellSize,
-                        '#ffd700',
-                        26
-                    );
-                    this.bonusFood = null;
-                    this.updateHUD();
-                }
-            }
-
-            /**
-             * Updates HUD DOM elements
-             */
-            updateHUD() {
-                this.ui.score.textContent = this.score;
-                const displayBest = Math.max(this.score, this.highScore);
-                this.ui.highScore.textContent = displayBest;
-
-                const speedRatio = (this.baseStepInterval / this.stepInterval).toFixed(1);
-                this.ui.speed.textContent = `${speedRatio}x`;
-            }
-
-            /**
-             * Main 60FPS Update & Render Loop
-             */
-            loop(now) {
-                const dt = Math.min((now - this.lastFrameTime) / 1000, 0.1);
-                this.lastFrameTime = now;
-                this.pulseTime += dt;
-
-                // Update particles even during Game Over for smooth visual decay
-                for (let i = this.particles.length - 1; i >= 0; i--) {
-                    this.particles[i].update(dt);
-                    if (this.particles[i].life <= 0) {
-                        this.particles.splice(i, 1);
-                    }
-                }
-
-                if (this.screenShake > 0) {
-                    this.screenShake = Math.max(0, this.screenShake - dt * 35);
-                }
-
-                // Active gameplay simulation
-                if (this.state === 'PLAYING') {
-                    this.stepAccumulator += dt;
-
-                    // Update timed bonus orb
-                    if (this.bonusFood) {
-                        this.bonusFood.timer -= dt;
-                        if (this.bonusFood.timer <= 0) {
-                            this.bonusFood = null;
-                        }
-                    }
-
-                    while (this.stepAccumulator >= this.stepInterval) {
-                        this.stepAccumulator -= this.stepInterval;
-                        this.stepSimulation();
-                        if (this.state !== 'PLAYING') break;
-                    }
-                }
-
-                this.render();
-                requestAnimationFrame((t) => this.loop(t));
-            }
-
-            /**
-             * Renders the cyberpunk grid, glowing orbs, smooth snake, and particles
-             */
-            render() {
-                const ctx = this.ctx;
-                const size = this.logicalSize;
-                const cell = this.cellSize;
-
-                ctx.save();
-
-                // Apply subtle screen shake on crash
-                if (this.screenShake > 0) {
-                    const dx = (Math.random() - 0.5) * this.screenShake;
-                    const dy = (Math.random() - 0.5) * this.screenShake;
-                    ctx.translate(dx, dy);
-                }
-
-                // 1. Clear Background
-                ctx.fillStyle = '#06070a';
-                ctx.fillRect(0, 0, size, size);
-
-                // 2. Draw Subtle Cyberpunk Grid Lines
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.055)';
+                // Subtle architectural grid
+                ctx.strokeStyle = 'rgba(0, 243, 255, 0.035)';
                 ctx.lineWidth = 1;
+                const step = 48;
                 ctx.beginPath();
-                for (let i = 1; i < this.gridSize; i++) {
-                    const pos = i * cell;
-                    ctx.moveTo(pos, 0);
-                    ctx.lineTo(pos, size);
-                    ctx.moveTo(0, pos);
-                    ctx.lineTo(size, pos);
+                for (let x = 0; x < width; x += step) {
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                }
+                for (let y = 0; y < height; y += step) {
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
                 }
                 ctx.stroke();
 
-                // 3. Draw Primary Neon Food Orb (Pulsing Magenta)
-                if (this.food) {
-                    const fx = (this.food.x + 0.5) * cell;
-                    const fy = (this.food.y + 0.5) * cell;
-                    const pulse = 1 + Math.sin(this.pulseTime * 6) * 0.16;
-                    const radius = (cell * 0.34) * pulse;
+                // Floating ambient sparks
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) p.y = height + 10;
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
 
                     ctx.save();
-                    ctx.shadowBlur = 18;
-                    ctx.shadowColor = '#ff007f';
-                    ctx.fillStyle = '#ff007f';
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
                     ctx.beginPath();
-                    ctx.arc(fx, fy, radius, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Bright inner core
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.arc(fx, fy, radius * 0.4, 0, Math.PI * 2);
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.restore();
                 }
 
-                // 4. Draw Golden Bonus Orb (Timed Countdown Ring)
-                if (this.bonusFood) {
-                    const bx = (this.bonusFood.x + 0.5) * cell;
-                    const by = (this.bonusFood.y + 0.5) * cell;
-                    const pulse = 1 + Math.sin(this.pulseTime * 10) * 0.15;
-                    const radius = (cell * 0.38) * pulse;
-                    const timeRatio = Math.max(0, this.bonusFood.timer / this.bonusFood.maxTimer);
-
-                    ctx.save();
-                    ctx.shadowBlur = 20;
-                    ctx.shadowColor = '#ffd700';
-
-                    // Countdown arc around bonus orb
-                    ctx.strokeStyle = '#ffd700';
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.arc(bx, by, cell * 0.46, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * timeRatio));
-                    ctx.stroke();
-
-                    // Golden orb body
-                    ctx.fillStyle = '#ffd700';
-                    ctx.beginPath();
-                    ctx.arc(bx, by, radius, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.arc(bx, by, radius * 0.42, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                // 5. Draw Neon Snake with Smooth Interpolation
-                const interp = this.state === 'PLAYING'
-                    ? Math.min(1, this.stepAccumulator / this.stepInterval)
-                    : 1;
-
-                // Draw from tail to head so the glowing head sits cleanly on top
-                for (let i = this.snake.length - 1; i >= 0; i--) {
-                    const curr = this.snake[i];
-                    const prev = this.prevSnake[i] || curr;
-
-                    // Handle wrap-around interpolation cleanly (don't interpolate across the whole screen)
-                    let drawX = curr.x;
-                    let drawY = curr.y;
-                    if (Math.abs(curr.x - prev.x) <= 1 && Math.abs(curr.y - prev.y) <= 1) {
-                        drawX = prev.x + (curr.x - prev.x) * interp;
-                        drawY = prev.y + (curr.y - prev.y) * interp;
-                    }
-
-                    const cx = (drawX + 0.5) * cell;
-                    const cy = (drawY + 0.5) * cell;
-                    const isHead = (i === 0);
-
-                    // Taper tail slightly for organic look
-                    const progress = i / Math.max(1, this.snake.length);
-                    const segRadius = isHead
-                        ? cell * 0.44
-                        : cell * (0.41 - progress * 0.14);
-
-                    ctx.save();
-                    if (isHead) {
-                        ctx.shadowBlur = 18;
-                        ctx.shadowColor = '#00f3ff';
-                        ctx.fillStyle = '#e0ffff';
-                    } else {
-                        ctx.shadowBlur = 12;
-                        ctx.shadowColor = '#0066ff';
-                        // Gradient from bright cyan near head to deep electric blue at tail
-                        const g = Math.floor(243 - progress * 140);
-                        ctx.fillStyle = `rgb(0, ${g}, 255)`;
-                    }
-
-                    ctx.beginPath();
-                    ctx.roundRect(
-                        cx - segRadius,
-                        cy - segRadius,
-                        segRadius * 2,
-                        segRadius * 2,
-                        isHead ? 7 : 5
-                    );
-                    ctx.fill();
-
-                    // Draw directional glowing eyes on the snake's head
-                    if (isHead) {
-                        ctx.fillStyle = '#090a0f';
-                        ctx.shadowBlur = 0;
-                        const eyeOffset = cell * 0.16;
-                        const eyeRadius = cell * 0.065;
-
-                        let e1x = cx, e1y = cy, e2x = cx, e2y = cy;
-                        if (this.direction.x === 1) { // Right
-                            e1x += eyeOffset; e1y -= eyeOffset;
-                            e2x += eyeOffset; e2y += eyeOffset;
-                        } else if (this.direction.x === -1) { // Left
-                            e1x -= eyeOffset; e1y -= eyeOffset;
-                            e2x -= eyeOffset; e2y += eyeOffset;
-                        } else if (this.direction.y === -1) { // Up
-                            e1x -= eyeOffset; e1y -= eyeOffset;
-                            e2x += eyeOffset; e2y -= eyeOffset;
-                        } else { // Down
-                            e1x -= eyeOffset; e1y += eyeOffset;
-                            e2x += eyeOffset; e2y += eyeOffset;
-                        }
-
-                        ctx.beginPath();
-                        ctx.arc(e1x, e1y, eyeRadius, 0, Math.PI * 2);
-                        ctx.arc(e2x, e2y, eyeRadius, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                    ctx.restore();
-                }
-
-                // 6. Draw Particle Bursts
-                this.particles.forEach(p => p.draw(ctx));
-
-                ctx.restore();
+                requestAnimationFrame(draw);
             }
 
-            /**
-             * Binds Keyboard, Touch Swipe, D-Pad, and UI Button Listeners
-             */
-            bindEvents() {
-                window.addEventListener('resize', () => this.resizeCanvas());
+            window.addEventListener('resize', () => {
+                resize();
+                initParticles();
+            });
 
-                // Keyboard Controls (Arrows, WASD, Space/P to Pause, M to Mute)
-                window.addEventListener('keydown', (e) => {
-                    const key = e.key.toLowerCase();
-
-                    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) {
-                        e.preventDefault();
-                    }
-
-                    if (key === 'arrowup' || key === 'w') this.queueDirection({ x: 0, y: -1 });
-                    else if (key === 'arrowdown' || key === 's') this.queueDirection({ x: 0, y: 1 });
-                    else if (key === 'arrowleft' || key === 'a') this.queueDirection({ x: -1, y: 0 });
-                    else if (key === 'arrowright' || key === 'd') this.queueDirection({ x: 1, y: 0 });
-                    else if (key === ' ' || key === 'p') {
-                        if (this.state === 'PLAYING' || this.state === 'PAUSED') {
-                            this.togglePause();
-                        } else if (this.state === 'START' || this.state === 'GAMEOVER') {
-                            this.startGame();
-                        }
-                    } else if (key === 'm') {
-                        this.handleMuteToggle();
-                    }
-                });
-
-                // Touch Swipe Controls directly on the Canvas
-                let touchStartX = 0;
-                let touchStartY = 0;
-                this.canvas.addEventListener('touchstart', (e) => {
-                    touchStartX = e.changedTouches[0].clientX;
-                    touchStartY = e.changedTouches[0].clientY;
-                }, { passive: true });
-
-                this.canvas.addEventListener('touchend', (e) => {
-                    const dx = e.changedTouches[0].clientX - touchStartX;
-                    const dy = e.changedTouches[0].clientY - touchStartY;
-                    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
-
-                    if (Math.abs(dx) > Math.abs(dy)) {
-                        this.queueDirection(dx > 0 ? { x: 1, y: 0 } : { x: -1, y: 0 });
-                    } else {
-                        this.queueDirection(dy > 0 ? { x: 0, y: 1 } : { x: 0, y: -1 });
-                    }
-                }, { passive: true });
-
-                // On-Screen D-Pad Buttons
-                document.querySelectorAll('.dpad-btn').forEach(btn => {
-                    const dirMap = {
-                        UP: { x: 0, y: -1 },
-                        DOWN: { x: 0, y: 1 },
-                        LEFT: { x: -1, y: 0 },
-                        RIGHT: { x: 1, y: 0 }
-                    };
-                    const triggerDir = (e) => {
-                        e.preventDefault();
-                        const dir = dirMap[btn.dataset.dir];
-                        if (dir) this.queueDirection(dir);
-                    };
-                    btn.addEventListener('touchstart', triggerDir, { passive: false });
-                    btn.addEventListener('mousedown', triggerDir);
-                });
-
-                // Start, Resume, Restart Buttons
-                document.getElementById('startBtn').addEventListener('click', () => this.startGame());
-                document.getElementById('resumeBtn').addEventListener('click', () => this.togglePause());
-                document.getElementById('restartBtn').addEventListener('click', () => this.startGame());
-                this.ui.pauseBtn.addEventListener('click', () => this.togglePause());
-                this.ui.muteBtn.addEventListener('click', () => this.handleMuteToggle());
-
-                // Mode Selection Toggle (Synchronizes Start and Game Over screens)
-                this.ui.modeBtns.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        this.mode = btn.dataset.mode;
-                        this.ui.modeBtns.forEach(b => {
-                            b.classList.toggle('active', b.dataset.mode === this.mode);
-                        });
-                        this.arenaContainer.classList.toggle('portal-mode', this.mode === 'portal');
-                    });
-                });
-            }
-
-            handleMuteToggle() {
-                const muted = this.sound.toggleMute();
-                this.ui.muteBtn.classList.toggle('muted', muted);
-                this.ui.soundOnIcon.style.display = muted ? 'none' : 'block';
-                this.ui.soundOffIcon.style.display = muted ? 'block' : 'none';
-            }
-        }
-
-        // Launch the game once DOM & fonts are ready
-        window.addEventListener('DOMContentLoaded', () => {
-            window.neonSnake = new NeonSnakeGame();
-        });
+            resize();
+            initParticles();
+            draw();
+        })();
     </script>
 </body>
 </html>
