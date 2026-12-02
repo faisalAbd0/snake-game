@@ -65,6 +65,55 @@
             gap: 12px;
         }
 
+        /* Top Creator / Game Header Banner */
+        .top-brand-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-glow);
+            border-radius: 14px;
+            padding: 10px 18px;
+            box-shadow: 0 0 22px rgba(0, 243, 255, 0.14), inset 0 0 14px rgba(0, 243, 255, 0.06);
+            backdrop-filter: blur(8px);
+        }
+
+        .brand-game-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.35);
+        }
+
+        .creator-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: var(--neon-pink);
+            background: rgba(255, 0, 127, 0.12);
+            border: 1px solid rgba(255, 0, 127, 0.45);
+            padding: 5px 12px;
+            border-radius: 999px;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+            box-shadow: 0 0 14px rgba(255, 0, 127, 0.25);
+        }
+
+        .creator-badge span {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
         /* Top Header / HUD Bar */
         .hud-bar {
             display: flex;
@@ -387,6 +436,12 @@
 <body>
 
     <div class="game-wrapper">
+        <!-- TOP BRANDING HEADER WITH CREATOR NAME -->
+        <div class="top-brand-header">
+            <span class="brand-game-name">NEON SNAKE</span>
+            <div class="creator-badge"><span>BY</span> MUTAZ ABDO</div>
+        </div>
+
         <!-- TOP HUD BAR -->
         <header class="hud-bar">
             <div class="stat-group">
@@ -435,7 +490,8 @@
             <!-- START SCREEN OVERLAY -->
             <div id="startOverlay" class="overlay">
                 <h1 class="game-title">NEON SNAKE</h1>
-                <p class="subtitle">CYBERNETIC GRID PROTOCOL</p>
+                <p class="subtitle" style="margin-bottom: 8px;">CYBERNETIC GRID PROTOCOL</p>
+                <div class="creator-badge" style="margin-bottom: 22px;"><span>CREATED BY</span> MUTAZ ABDO</div>
 
                 <!-- Game Mode Toggle -->
                 <div class="mode-selector" role="group" aria-label="Game Mode">
