@@ -1,512 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARCADE HUB // HTML5 Game Portfolio</title>
-    <!-- Tailwind CSS for Utility Layout & Responsive Styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron (Display), Rajdhani (UI), Inter (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade Hub — Mutaz Abdo</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --card-bg: rgba(15, 23, 42, 0.78);
+      --card-border: rgba(56, 189, 248, 0.25);
+      --cyan: #00f3ff;
+      --magenta: #ff007f;
+      --amber: #fbbf24;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
 
-    <style>
-        /* ==========================================================================
-           CUSTOM DESIGN TOKENS & RETRO-MODERN CYBERPUNK EFFECTS
-           ========================================================================== */
-        :root {
-            --bg-void: #07090e;
-            --card-surface: rgba(15, 20, 32, 0.72);
-            --neon-cyan: #00f3ff;
-            --neon-pink: #ff007f;
-            --neon-gold: #fbbf24;
-            --neon-green: #22c55e;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-void);
-            color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        .font-display {
-            font-family: 'Orbitron', sans-serif;
-        }
+    /* Animated Cyberpunk Perspective Grid Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 243, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 243, 255, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 40%, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, black 35%, transparent 85%);
+      z-index: -2;
+      animation: gridDrift 20s linear infinite;
+    }
 
-        .font-tech {
-            font-family: 'Rajdhani', sans-serif;
-        }
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 44px 44px; }
+    }
 
-        /* Ambient Background Canvas */
-        #bgCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
+    .glow-orb {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      z-index: -1;
+      pointer-events: none;
+    }
 
-        /* Radial Spotlight Glows */
-        .ambient-glow {
-            position: fixed;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 15%, rgba(0, 243, 255, 0.11) 0%, transparent 45%),
-                radial-gradient(circle at 80% 25%, rgba(255, 0, 127, 0.09) 0%, transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.07) 0%, transparent 50%);
-            z-index: 1;
-            pointer-events: none;
-        }
+    .orb-left {
+      top: -100px;
+      left: -100px;
+      background: var(--cyan);
+    }
 
-        /* Glassmorphic Showcase Cards */
-        .arcade-card {
-            background: var(--card-surface);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.35s ease,
-                        box-shadow 0.35s ease;
-        }
+    .orb-right {
+      bottom: -120px;
+      right: -100px;
+      background: var(--magenta);
+    }
 
-        /* Cyan Theme Card Hover (Neon Snake) */
-        .arcade-card.theme-cyan:hover {
-            transform: translateY(-8px);
-            border-color: rgba(0, 243, 255, 0.55);
-            box-shadow:
-                0 20px 45px -12px rgba(0, 0, 0, 0.75),
-                0 0 30px rgba(0, 243, 255, 0.22);
-        }
+    /* Header Section */
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: 3rem;
+    }
 
-        /* Gold/Green Theme Card Hover (Flappy Bird) */
-        .arcade-card.theme-gold:hover {
-            transform: translateY(-8px);
-            border-color: rgba(251, 191, 36, 0.55);
-            box-shadow:
-                0 20px 45px -12px rgba(0, 0, 0, 0.75),
-                0 0 30px rgba(251, 191, 36, 0.22);
-        }
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(0, 243, 255, 0.08);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.15);
+    }
 
-        /* Artwork Zoom & Glow on Card Hover */
-        .card-artwork svg {
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .arcade-card:hover .card-artwork svg {
-            transform: scale(1.04);
-        }
+    .author-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
 
-        /* Launch Buttons */
-        .btn-cyan {
-            background: linear-gradient(135deg, #00f3ff 0%, #0284c7 100%);
-            color: #05080f;
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
-            transition: all 0.25s ease;
-        }
-        .btn-cyan:hover {
-            box-shadow: 0 0 28px rgba(0, 243, 255, 0.65);
-            filter: brightness(1.08);
-        }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 15%, var(--cyan) 60%, var(--magenta) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
 
-        .btn-gold {
-            background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
-            color: #090a0f;
-            box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
-            transition: all 0.25s ease;
-        }
-        .btn-gold:hover {
-            box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
-            filter: brightness(1.08);
-        }
+    header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
 
-        /* Subtle Floating Animation for SVG Elements */
-        @keyframes pulseOrb {
-            0%, 100% { opacity: 0.85; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.12); }
-        }
-        .animate-orb {
-            transform-origin: center;
-            transform-box: fill-box;
-            animation: pulseOrb 2s ease-in-out infinite;
-        }
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 860px;
+    }
 
-        @keyframes bobBird {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
-        .animate-bird {
-            animation: bobBird 2.4s ease-in-out infinite;
-        }
-    </style>
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .game-card.snake:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 16px 40px -10px rgba(0, 243, 255, 0.28);
+    }
+
+    .game-card.flappy:hover {
+      border-color: var(--amber);
+      box-shadow: 0 16px 40px -10px rgba(251, 191, 36, 0.28);
+    }
+
+    /* Artwork Banner */
+    .card-art {
+      height: 190px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .snake .card-art {
+      background: radial-gradient(circle at center, #0e1d36 0%, #060b16 100%);
+    }
+
+    .flappy .card-art {
+      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 68%, #22c55e 68%, #15803d 100%);
+    }
+
+    .card-art svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .snake .tag-pill {
+      color: var(--cyan);
+      border: 1px solid rgba(0, 243, 255, 0.4);
+    }
+
+    .flappy .tag-pill {
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+      flex: 1;
+    }
+
+    .controls-hint {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .key-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    .snake .play-btn {
+      background: linear-gradient(135deg, #00f3ff, #0284c7);
+      color: #04101d;
+      box-shadow: 0 4px 20px rgba(0, 243, 255, 0.35);
+    }
+
+    .flappy .play-btn {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1c1102;
+      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    footer {
+      margin-top: 3.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
-<body class="relative selection:bg-cyan-400 selection:text-slate-950">
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb-left"></div>
+  <div class="glow-orb orb-right"></div>
 
-    <!-- Animated Grid & Starfield Canvas -->
-    <canvas id="bgCanvas"></canvas>
-    <div class="ambient-glow"></div>
-
-    <!-- Main Page Wrapper -->
-    <div class="relative z-10 flex-1 flex flex-col max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-
-        <!-- ======================================================================
-             HEADER SECTION
-             ====================================================================== -->
-        <header class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <!-- Arcade Status Pill -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/80 border border-cyan-400/30 text-cyan-300 font-tech text-sm font-bold tracking-widest uppercase mb-5 shadow-[0_0_20px_rgba(0,243,255,0.15)]">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                <span>HTML5 Interactive Arcade</span>
-            </div>
-
-            <!-- Main Portfolio Title -->
-            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-pink-400 drop-shadow-[0_0_24px_rgba(0,243,255,0.28)] mb-4">
-                ARCADE HUB
-            </h1>
-
-            <!-- Concise Subtitle -->
-            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                A curated collection of browser-native arcade games built with zero dependencies, 60FPS HTML5 Canvas rendering, and synthesized Web Audio sound effects.
-            </p>
-        </header>
-
-        <!-- ======================================================================
-             GAME SHOWCASE GRID (2 CARDS SIDE-BY-SIDE ON DESKTOP, STACKED ON MOBILE)
-             ====================================================================== -->
-        <main class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 mb-14">
-
-            <!-- 1. NEON SNAKE SHOWCASE CARD -->
-            <article class="arcade-card theme-cyan rounded-2xl overflow-hidden flex flex-col justify-between group">
-                <div>
-                    <!-- Custom Vector Thumbnail Illustration -->
-                    <div class="card-artwork relative h-52 sm:h-56 w-full bg-[#06080f] border-b border-cyan-500/20 overflow-hidden">
-                        <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neon Snake Preview Illustration">
-                            <defs>
-                                <pattern id="cyberGrid" width="25" height="25" patternUnits="userSpaceOnUse">
-                                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(0, 243, 255, 0.12)" stroke-width="1"/>
-                                </pattern>
-                                <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
-                                    <feGaussianBlur stdDeviation="5" result="blur" />
-                                    <feMerge>
-                                        <feMergeNode in="blur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                                <filter id="pinkGlow" x="-40%" y="-40%" width="180%" height="180%">
-                                    <feGaussianBlur stdDeviation="6" result="blur" />
-                                    <feMerge>
-                                        <feMergeNode in="blur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-
-                            <!-- Grid Background -->
-                            <rect width="400" height="220" fill="#06080f"/>
-                            <rect width="400" height="220" fill="url(#cyberGrid)"/>
-
-                            <!-- Glowing Snake Path -->
-                            <g filter="url(#cyanGlow)">
-                                <!-- Tail to Body Segments -->
-                                <rect x="65" y="140" width="20" height="20" rx="5" fill="#0066ff" opacity="0.65"/>
-                                <rect x="90" y="140" width="20" height="20" rx="5" fill="#0088ff" opacity="0.8"/>
-                                <rect x="115" y="140" width="20" height="20" rx="5" fill="#00aaff"/>
-                                <rect x="140" y="140" width="20" height="20" rx="5" fill="#00ccff"/>
-                                <rect x="140" y="115" width="20" height="20" rx="5" fill="#00ddff"/>
-                                <rect x="140" y="90" width="20" height="20" rx="5" fill="#00eeff"/>
-                                <rect x="165" y="90" width="20" height="20" rx="5" fill="#00f3ff"/>
-                                <rect x="190" y="90" width="20" height="20" rx="5" fill="#38f8ff"/>
-                                <rect x="215" y="90" width="20" height="20" rx="5" fill="#7afcff"/>
-                                <!-- Snake Head -->
-                                <rect x="240" y="88" width="24" height="24" rx="7" fill="#e0ffff"/>
-                            </g>
-
-                            <!-- Snake Eyes -->
-                            <circle cx="257" cy="95" r="2.3" fill="#06080f"/>
-                            <circle cx="257" cy="105" r="2.3" fill="#06080f"/>
-
-                            <!-- Pulsing Magenta Target Orb -->
-                            <g class="animate-orb" filter="url(#pinkGlow)">
-                                <circle cx="315" cy="100" r="11" fill="#ff007f"/>
-                                <circle cx="315" cy="100" r="4.5" fill="#ffffff"/>
-                            </g>
-
-                            <!-- Golden Bonus Orb -->
-                            <circle cx="95" cy="65" r="7" fill="#fbbf24" opacity="0.9"/>
-                            <circle cx="95" cy="65" r="13" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="18 8"/>
-                        </svg>
-
-                        <!-- Top-Right Live Badge -->
-                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 border border-cyan-400/40 text-cyan-300 font-tech text-xs font-bold tracking-wider uppercase backdrop-blur-md">
-                            LIVE
-                        </span>
-                    </div>
-
-                    <!-- Card Content -->
-                    <div class="p-6">
-                        <!-- Genre Tags -->
-                        <div class="flex flex-wrap gap-2 mb-3">
-                            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-tech text-xs font-bold uppercase tracking-wider">Arcade</span>
-                            <span class="px-2.5 py-0.5 rounded-md bg-pink-500/15 border border-pink-400/30 text-pink-300 font-tech text-xs font-bold uppercase tracking-wider">Grid Logic</span>
-                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-tech text-xs font-bold uppercase tracking-wider">HTML5 Canvas</span>
-                        </div>
-
-                        <!-- Game Title -->
-                        <h2 class="font-display text-2xl font-bold text-white tracking-wide mb-2 group-hover:text-cyan-300 transition-colors">
-                            NEON SNAKE
-                        </h2>
-
-                        <!-- Description -->
-                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
-                            A cybernetic reimagining of the arcade classic featuring smooth frame interpolation, Solid Walls &amp; Portal Wrap modes, timed golden bonus orbs, and persistent high-score tracking.
-                        </p>
-
-                        <!-- Controls Summary -->
-                        <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-900/75 border border-slate-800 rounded-xl px-3.5 py-2.5 mb-5">
-                            <span class="font-tech uppercase tracking-wider font-bold text-slate-400">Controls</span>
-                            <span class="font-medium text-cyan-200">WASD / Arrows / Touch</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card Footer CTA -->
-                <div class="px-6 pb-6 pt-0">
-                    <a href="https://faisalabd0.github.io/snake-game/index.html"
-                       class="btn-cyan w-full inline-flex items-center justify-center gap-2.5 font-display text-sm font-bold tracking-wider uppercase py-3.5 px-5 rounded-xl">
-                        <span>Play Neon Snake</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                        </svg>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 2. FLAPPY BIRD SHOWCASE CARD -->
-            <article class="arcade-card theme-gold rounded-2xl overflow-hidden flex flex-col justify-between group">
-                <div>
-                    <!-- Custom Vector Thumbnail Illustration -->
-                    <div class="card-artwork relative h-52 sm:h-56 w-full bg-sky-500 border-b border-amber-400/20 overflow-hidden">
-                        <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flappy Bird Preview Illustration">
-                            <defs>
-                                <linearGradient id="skySunset" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#0ea5e9"/>
-                                    <stop offset="55%" stop-color="#38bdf8"/>
-                                    <stop offset="100%" stop-color="#bae6fd"/>
-                                </linearGradient>
-                                <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#4ade80"/>
-                                    <stop offset="30%" stop-color="#86efac"/>
-                                    <stop offset="70%" stop-color="#22c55e"/>
-                                    <stop offset="100%" stop-color="#15803d"/>
-                                </linearGradient>
-                            </defs>
-
-                            <!-- Sky Backdrop -->
-                            <rect width="400" height="220" fill="url(#skySunset)"/>
-
-                            <!-- Fluffy Clouds -->
-                            <g fill="rgba(255,255,255,0.85)">
-                                <circle cx="70" cy="52" r="16"/>
-                                <circle cx="88" cy="48" r="20"/>
-                                <circle cx="106" cy="54" r="15"/>
-
-                                <circle cx="310" cy="44" r="14"/>
-                                <circle cx="326" cy="40" r="18"/>
-                                <circle cx="342" cy="46" r="13"/>
-                            </g>
-
-                            <!-- Distant City Skyline -->
-                            <g fill="#7dd3fc">
-                                <rect x="20" y="135" width="32" height="60"/>
-                                <rect x="58" y="120" width="28" height="75"/>
-                                <rect x="195" y="130" width="36" height="65"/>
-                                <rect x="335" y="125" width="34" height="70"/>
-                            </g>
-
-                            <!-- Pipe Pair #1 (Left-Center) -->
-                            <g stroke="#1e293b" stroke-width="2.5">
-                                <!-- Top Pipe -->
-                                <rect x="125" y="0" width="46" height="58" fill="url(#pipeGrad)"/>
-                                <rect x="121" y="44" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
-                                <!-- Bottom Pipe -->
-                                <rect x="125" y="142" width="46" height="55" fill="url(#pipeGrad)"/>
-                                <rect x="121" y="142" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
-                            </g>
-
-                            <!-- Pipe Pair #2 (Right) -->
-                            <g stroke="#1e293b" stroke-width="2.5">
-                                <!-- Top Pipe -->
-                                <rect x="268" y="0" width="46" height="82" fill="url(#pipeGrad)"/>
-                                <rect x="264" y="68" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
-                                <!-- Bottom Pipe -->
-                                <rect x="268" y="164" width="46" height="35" fill="url(#pipeGrad)"/>
-                                <rect x="264" y="164" width="54" height="16" rx="2" fill="url(#pipeGrad)"/>
-                            </g>
-
-                            <!-- Ground & Grass Strip -->
-                            <rect x="0" y="192" width="400" height="28" fill="#ded895"/>
-                            <rect x="0" y="192" width="400" height="10" fill="#73bf2e" stroke="#1e293b" stroke-width="2"/>
-
-                            <!-- Stylized Flappy Bird Character -->
-                            <g class="animate-bird" transform="translate(205, 102) rotate(-14)">
-                                <!-- Body -->
-                                <ellipse cx="0" cy="0" rx="18" ry="14" fill="#facc15" stroke="#3b2632" stroke-width="2.5"/>
-                                <!-- Eye -->
-                                <circle cx="8" cy="-4" r="5.5" fill="#ffffff" stroke="#3b2632" stroke-width="2"/>
-                                <circle cx="10" cy="-4" r="2.3" fill="#1e293b"/>
-                                <!-- Beak -->
-                                <ellipse cx="17" cy="2" rx="7" ry="4" fill="#fb923c" stroke="#3b2632" stroke-width="2"/>
-                                <!-- Wing -->
-                                <ellipse cx="-4" cy="2" rx="8" ry="5" fill="#fef9c3" stroke="#3b2632" stroke-width="2"/>
-                            </g>
-                        </svg>
-
-                        <!-- Top-Right Badge -->
-                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 border border-amber-400/40 text-amber-300 font-tech text-xs font-bold tracking-wider uppercase backdrop-blur-md">
-                            NEW
-                        </span>
-                    </div>
-
-                    <!-- Card Content -->
-                    <div class="p-6">
-                        <!-- Genre Tags -->
-                        <div class="flex flex-wrap gap-2 mb-3">
-                            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 font-tech text-xs font-bold uppercase tracking-wider">Endless Flyer</span>
-                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-tech text-xs font-bold uppercase tracking-wider">Physics</span>
-                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-tech text-xs font-bold uppercase tracking-wider">HTML5 Canvas</span>
-                        </div>
-
-                        <!-- Game Title -->
-                        <h2 class="font-display text-2xl font-bold text-white tracking-wide mb-2 group-hover:text-amber-300 transition-colors">
-                            FLAPPY BIRD
-                        </h2>
-
-                        <!-- Description -->
-                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
-                            Navigate through endless procedural pipes with responsive delta-time gravity physics, multi-layer parallax skies, retro Web Audio chimes, and unlockable Bronze-to-Platinum medals.
-                        </p>
-
-                        <!-- Controls Summary -->
-                        <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-900/75 border border-slate-800 rounded-xl px-3.5 py-2.5 mb-5">
-                            <span class="font-tech uppercase tracking-wider font-bold text-slate-400">Controls</span>
-                            <span class="font-medium text-amber-200">Space / Click / Tap</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card Footer CTA -->
-                <div class="px-6 pb-6 pt-0">
-                    <a href="https://faisalabd0.github.io/flappy-bird/index.html"
-                       class="btn-gold w-full inline-flex items-center justify-center gap-2.5 font-display text-sm font-bold tracking-wider uppercase py-3.5 px-5 rounded-xl">
-                        <span>Play Flappy Bird</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                        </svg>
-                    </a>
-                </div>
-            </article>
-
-        </main>
-
-        <!-- ======================================================================
-             CLEAN GITHUB PAGES STRUCTURE FOOTER
-             ====================================================================== -->
-        <footer class="mt-auto pt-6 border-t border-slate-800/80 text-center">
-            <div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-slate-400 bg-slate-900/60 border border-slate-800/90 rounded-full px-4 py-2">
-                <span class="font-tech font-bold uppercase tracking-wider text-cyan-400">GitHub Pages Hub</span>
-                <span class="text-slate-600">•</span>
-                <code class="text-slate-300">faisalabd0.github.io</code>
-                <span class="text-slate-600">→</span>
-                <code class="text-cyan-300/90">/snake-game/</code>
-                <span class="text-slate-600">&amp;</span>
-                <code class="text-amber-300/90">/flappy-bird/</code>
-            </div>
-        </footer>
-
+  <header>
+    <div class="author-badge">
+      <span class="dot"></span>
+      <span>Created by Mutaz Abdo</span>
     </div>
+    <h1>HTML5 Arcade Hub</h1>
+    <p>Select a game below to launch directly in your browser. Built with pure HTML5 Canvas, responsive controls, and synthesized Web Audio.</p>
+  </header>
 
-    <!-- Lightweight Ambient Grid & Floating Particle Background Script -->
-    <script>
-        (function () {
-            const canvas = document.getElementById('bgCanvas');
-            const ctx = canvas.getContext('2d');
-            let width = 0;
-            let height = 0;
-            let particles = [];
+  <main class="games-grid">
+    <!-- Neon Snake Card -->
+    <article class="game-card snake">
+      <div class="card-art">
+        <span class="tag-pill">Arcade Grid</span>
+        <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Subtle Grid -->
+          <g stroke="rgba(0,243,255,0.12)" stroke-width="1">
+            <line x1="0" y1="45" x2="360" y2="45" />
+            <line x1="0" y1="95" x2="360" y2="95" />
+            <line x1="0" y1="145" x2="360" y2="145" />
+            <line x1="90" y1="0" x2="90" y2="190" />
+            <line x1="180" y1="0" x2="180" y2="190" />
+            <line x1="270" y1="0" x2="270" y2="190" />
+          </g>
+          <!-- Glowing Snake Segments -->
+          <g filter="url(#neonGlow)">
+            <rect x="65" y="115" width="24" height="24" rx="6" fill="#0284c7" />
+            <rect x="93" y="115" width="24" height="24" rx="6" fill="#0ea5e9" />
+            <rect x="121" y="115" width="24" height="24" rx="6" fill="#38bdf8" />
+            <rect x="121" y="87" width="24" height="24" rx="6" fill="#00f3ff" />
+            <rect x="149" y="87" width="24" height="24" rx="6" fill="#00f3ff" />
+            <rect x="177" y="87" width="26" height="26" rx="7" fill="#67e8f9" />
+            <!-- Eyes -->
+            <circle cx="196" cy="94" r="2.5" fill="#04101d" />
+            <circle cx="196" cy="106" r="2.5" fill="#04101d" />
+            <!-- Food Orb -->
+            <circle cx="265" cy="100" r="11" fill="#ff007f" />
+            <circle cx="262" cy="97" r="3" fill="#fbcfe8" />
+          </g>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">Neon Snake</h2>
+        <p class="card-desc">
+          Cyberpunk edition of the classic grid crawler featuring Solid Walls &amp; Portal Wrap modes, golden bonus orbs, particle explosions, and local high scores.
+        </p>
+        <div class="controls-hint">
+          <span class="key-badge">WASD / Arrows</span>
+          <span class="key-badge">Swipe / D-Pad</span>
+        </div>
+        <a href="./neon_snake.html" class="play-btn">
+          <span>Play Neon Snake</span>
+          <span>&#9654;</span>
+        </a>
+      </div>
+    </article>
 
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
+    <!-- Flappy Bird Card -->
+    <article class="game-card flappy">
+      <div class="card-art">
+        <span class="tag-pill">Endless Flyer</span>
+        <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Clouds -->
+          <g fill="rgba(255,255,255,0.85)">
+            <circle cx="65" cy="48" r="16" />
+            <circle cx="82" cy="44" r="20" />
+            <circle cx="100" cy="49" r="15" />
+            <circle cx="290" cy="38" r="14" />
+            <circle cx="306" cy="35" r="18" />
+          </g>
+          <!-- Pipes -->
+          <g stroke="#14532d" stroke-width="3">
+            <!-- Top Pipe -->
+            <rect x="225" y="0" width="44" height="48" fill="#22c55e" />
+            <rect x="220" y="42" width="54" height="16" rx="3" fill="#4ade80" />
+            <!-- Bottom Pipe -->
+            <rect x="225" y="122" width="44" height="68" fill="#22c55e" />
+            <rect x="220" y="114" width="54" height="16" rx="3" fill="#4ade80" />
+          </g>
+          <!-- Bird -->
+          <g transform="translate(135, 86)">
+            <ellipse cx="0" cy="0" rx="18" ry="14" fill="#facc15" stroke="#713f12" stroke-width="2.5" />
+            <!-- Wing -->
+            <ellipse cx="-4" cy="3" rx="9" ry="6" fill="#fef08a" stroke="#713f12" stroke-width="2" />
+            <!-- Eye -->
+            <circle cx="8" cy="-4" r="5" fill="#ffffff" stroke="#713f12" stroke-width="2" />
+            <circle cx="10" cy="-4" r="2.2" fill="#0f172a" />
+            <!-- Beak -->
+            <polygon points="15,-1 25,3 15,7" fill="#f97316" stroke="#7c2d12" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">Flappy Bird</h2>
+        <p class="card-desc">
+          Navigate through endless pipe gaps with smooth 60FPS gravity physics, parallax skies, synthesized arcade audio, and earnable Bronze to Platinum medals.
+        </p>
+        <div class="controls-hint">
+          <span class="key-badge">Space / Up</span>
+          <span class="key-badge">Click / Tap</span>
+        </div>
+        <a href="./flappy_bird.html" class="play-btn">
+          <span>Play Flappy Bird</span>
+          <span>&#9654;</span>
+        </a>
+      </div>
+    </article>
+  </main>
 
-            function initParticles() {
-                particles = [];
-                const count = Math.min(45, Math.floor((width * height) / 26000));
-                const colors = ['#00f3ff', '#ff007f', '#fbbf24'];
-                for (let i = 0; i < count; i++) {
-                    particles.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        r: 1 + Math.random() * 1.8,
-                        vx: (Math.random() - 0.5) * 0.25,
-                        vy: -0.15 - Math.random() * 0.3,
-                        color: colors[i % colors.length],
-                        alpha: 0.25 + Math.random() * 0.45
-                    });
-                }
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-
-                // Subtle architectural grid
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.035)';
-                ctx.lineWidth = 1;
-                const step = 48;
-                ctx.beginPath();
-                for (let x = 0; x < width; x += step) {
-                    ctx.moveTo(x, 0);
-                    ctx.lineTo(x, height);
-                }
-                for (let y = 0; y < height; y += step) {
-                    ctx.moveTo(0, y);
-                    ctx.lineTo(width, y);
-                }
-                ctx.stroke();
-
-                // Floating ambient sparks
-                for (const p of particles) {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    if (p.y < -10) p.y = height + 10;
-                    if (p.x < -10) p.x = width + 10;
-                    if (p.x > width + 10) p.x = -10;
-
-                    ctx.save();
-                    ctx.globalAlpha = p.alpha;
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                requestAnimationFrame(draw);
-            }
-
-            window.addEventListener('resize', () => {
-                resize();
-                initParticles();
-            });
-
-            resize();
-            initParticles();
-            draw();
-        })();
-    </script>
+  <footer>
+    <p>&copy; 2026 Mutaz Abdo &bull; Hosted on GitHub Pages</p>
+  </footer>
 </body>
 </html>
